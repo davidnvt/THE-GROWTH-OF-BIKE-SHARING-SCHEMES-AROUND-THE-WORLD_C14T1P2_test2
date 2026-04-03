@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Bike-sharing Schemes | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); box-shadow: 2px 0 12px rgba(0,0,0,0.02); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; letter-spacing: -0.2px; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.6; margin-bottom: 0.9rem; text-align: justify; }
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--b2-color); padding-left: 10px; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 8px 4px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--b2-color); margin: 0; }
+        .summary-input { display: inline-block; width: 110px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        .btn-submit { background: var(--b2-color); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 2px 6px rgba(44,156,110,0.2); }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; margin-top: 10px; border-left: 4px solid var(--b2-color); display: none; line-height: 1.45; font-size: 0.7rem; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 5px 10px; margin-top: 6px; font-size: 0.65rem; }
+        .two-choice-group { display: flex; flex-wrap: wrap; gap: 20px; margin: 12px 0; background: #fafcff; padding: 12px; border-radius: 24px; }
+        .two-choice-item { display: flex; align-items: center; gap: 12px; font-size: 0.72rem; width: calc(50% - 10px); }
+        .two-choice-item input { width: 18px; height: 18px; accent-color: var(--b2-color); margin: 0; cursor: pointer; }
+        .two-choice-item input:disabled { cursor: not-allowed; }
+        .two-choice-item label { cursor: pointer; }
+        .warning-msg { color: #d45c8c; font-size: 0.65rem; margin-top: 6px; font-weight: 500; display: inline-block; }
+        hr { margin: 14px 0; border-color: #e2e9f0; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        .section-letter { font-weight: 700; color: #2c5a6e; margin-right: 4px; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-bicycle"></i> The growth of bike-sharing schemes<br><span style="font-size:0.85rem; font-style:italic;">How Dutch engineer Luud Schimmelpennink helped to devise urban bike-sharing schemes</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+
+        <!-- READING PASSAGE (no vocabulary highlights, no table) -->
+        <p><strong class="section-letter">A.</strong> The original idea for an urban bike-sharing scheme dates back to a summer's day in Amsterdam in 1965. Provo, the organisation that came up with the idea, was a group of Dutch activists who wanted to change society. They believed the scheme, which was known as the Witte Fietsenplan, was an answer to the perceived threats of air pollution and consumerism. In the centre of Amsterdam, they painted a small number of used bikes white. They also distributed leaflets describing the dangers of cars and inviting people to use the white bikes. The bikes were then left unlocked at various locations around the city, to be used by anyone in need of transport.</p>
+
+        <p><strong class="section-letter">B.</strong> Luud Schimmelpennink, a Dutch industrial engineer who still lives and cycles in Amsterdam, was heavily involved in the original scheme. He recalls how the scheme succeeded in attracting a great deal of attention — particularly when it came to publicising Provo's aims — but struggled to get off the ground. The police were opposed to Provo's initiatives and almost as soon as the white bikes were distributed around the city, they removed them. However, for Schimmelpennink and for bike-sharing schemes in general, this was just the beginning. ‘The first Witte Fietsenplan was just a symbolic thing,' he says. "We painted a few bikes white, that was all. Things got more serious when I became a member of the Amsterdam city council two years later.’</p>
+
+        <p><strong class="section-letter">C.</strong> Schimmelpennink seized this opportunity to present a more elaborate Witte Fietsenplan to the city council. ‘My idea was that the municipality of Amsterdam would distribute 10,000 white bikes over the city, for everyone to use,’ he explains. ‘I made serious calculations. It turned out that a white bicycle — per person, per kilometre — would cost the municipality only 10% of what it contributed to public transport per person per kilometre.’ Nevertheless, the council unanimously rejected the plan. ‘They said that the bicycle belongs to the past. They saw a glorious future for the car,’ says Schimmelpennink. But he was not in the least discouraged.</p>
+
+        <p><strong class="section-letter">D.</strong> Schimmelpennink never stopped believing in bike-sharing, and in the mid-90s, two Danes asked for his help to set up a system in Copenhagen. The result was the world's first large-scale bike-share programme. It worked on a deposit: ‘You dropped a coin in the bike and when you returned it, you got your money back.’ After setting up the Danish system, Schimmelpennink decided to try his luck again in the Netherlands — and this time he succeeded in arousing the interest of the Dutch Ministry of Transport. ‘Times had changed,’ he recalls. ‘People had become more environmentally conscious, and the Danish experiment had proved that bike-sharing was a real possibility.’ A new Witte Fietsenplan was launched in 1999 in Amsterdam. However, riding a white bike was no longer free; it cost one guilder per trip and payment was made with a chip card developed by the Dutch bank Postbank. Schimmelpennink designed conspicuous, sturdy white bikes locked in special racks which could be opened with the chip card — the plan started with 250 bikes, distributed over five stations.</p>
+
+        <p><strong class="section-letter">E.</strong> Theo Molenaar, who was a system designer for the project, worked alongside Schimmelpennink. ‘I remember when we were testing the bike racks, he announced that he had already designed better ones. But of course, we had to go through with the ones we had.’ The system, however, was prone to vandalism and theft. ‘After every weekend there would always be a couple of bikes missing,’ Molenaar says. ‘I really have no idea what people did with them, because they could instantly be recognised as white bikes.’ But the biggest blow came when Postbank decided to abolish the chip card, because it wasn't profitable. ‘That chip card was pivotal to the system,’ Molenaar says. ‘To continue the project we would have needed to set up another system, but the business partner had lost interest.’</p>
+
+        <p><strong class="section-letter">F.</strong> Schimmelpennink was disappointed, but — characteristically — not for long. In 2002 he got a call from the French advertising corporation JC Decaux, who wanted to set up his bike-sharing scheme in Vienna. ‘That went really well. After Vienna, they set up a system in Lyon. Then in 2007, Paris followed. That was a decisive moment in the history of bike-sharing.’ The huge and unexpected success of the Parisian bike-sharing programme, which now boasts more than 20,000 bicycles, inspired cities all over the world to set up their own schemes, all modelled on Schimmelpennink’s. ‘It's wonderful that this happened,’ he says. ‘But financially I didn't really benefit from it, because I never filed for a patent.’</p>
+
+        <p><strong class="section-letter">G.</strong> In Amsterdam today, 38% of all trips are made by bike and, along with Copenhagen, it is regarded as one of the two most cycle-friendly capitals in the world — but the city never got another Witte Fietsenplan. Molenaar believes this may be because everybody in Amsterdam already has a bike. Schimmelpennink, however, cannot see that this changes Amsterdam's need for a bike-sharing scheme. ‘People who travel on the underground don't carry their bikes around. But often they need additional transport to reach their final destination.’ Although he thinks it is strange that a city like Amsterdam does not have a successful bike- sharing scheme, he is optimistic about the future. ‘In the ‘60s we didn’t stand a chance because people were prepared to give their lives to keep cars in the city. But that mentality has totally changed. Today everybody longs for cities that are not dominated by cars.’</p>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // QUIZ DATA (Questions 14-26)
+    const correctMap = {
+        q14: "E", q15: "C", q16: "F", q17: "C", q18: "A",
+        // For scoring: each correct answer in 19-20 and 21-22 gives 1 point (max 2 per pair)
+        correct19_20_list: ["D", "B"],   // D and B are correct
+        correct21_22_list: ["D", "E"]    // D and E are correct
+    };
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "",
+        q19: [], q20: [], q21: [], q22: [],
+        q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+
+    // Helper to enforce exactly 2 selections for a group of checkboxes
+    function enforceMaxTwo(checkboxGroupName, maxSelections = 2) {
+        const checkboxes = document.querySelectorAll(`input[type="checkbox"][data-group="${checkboxGroupName}"]`);
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function(e) {
+                const checkedBoxes = Array.from(checkboxes).filter(c => c.checked);
+                if (checkedBoxes.length > maxSelections) {
+                    this.checked = false;
+                    alert(`You can only select ${maxSelections} options for this question.`);
+                }
+            });
+        });
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sections = ['A','B','C','D','E','F','G'];
+        let matchHtml = `<div class="quiz-card"><div class="section-title">📍 Questions 14–18 (Paragraph matching)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">Which paragraph contains the following information? Write the correct letter, A-G, in boxes 14-18. NB You may use any letter more than once.</div>
+        <table class="matching-table"><thead><tr><th>Question</th>${sections.map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>`;
+        const qList = [
+            { num: 14, text: "a description of how people misused a bike-sharing scheme" },
+            { num: 15, text: "an explanation of why a proposed bike-sharing scheme was turned down" },
+            { num: 16, text: "a reference to a person being unable to profit from their work" },
+            { num: 17, text: "an explanation of the potential savings a bike-sharing scheme would bring" },
+            { num: 18, text: "a reference to the problems a bike-sharing scheme was intended to solve" }
+        ];
+        for (let q of qList) {
+            matchHtml += `<tr><td class="question-cell"><strong>${q.num}.</strong> ${q.text}</td>`;
+            for (let s of sections) {
+                const checked = (user[`q${q.num}`] === s);
+                matchHtml += `<td class="radio-cell"><input type="radio" name="q${q.num}" value="${s}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            matchHtml += `</tr>`;
+        }
+        matchHtml += `</tbody></table>`;
+        for (let q of qList) matchHtml += `<div id="exp-${q.num}" class="explanation-box"></div>`;
+        matchHtml += `</div>`;
+
+        // Questions 19-20 (Amsterdam 1999 scheme) - enforce exactly 2 selections
+        let mcHtml = `<div class="quiz-card"><div class="section-title">🔁 Questions 19 & 20</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; font-size:0.7rem;">Choose TWO letters, A-E. Write the correct letters in boxes 19 and 20.<br>Which TWO of the following statements are made in the text about the Amsterdam bike-sharing scheme of 1999?</div>
+        <div class="two-choice-group" id="group19">`;
+        const opts19 = [
+            { val: "A", text: "It was initially opposed by a government department." },
+            { val: "B", text: "It failed when a partner in the scheme withdrew support." },
+            { val: "C", text: "It aimed to be more successful than the Copenhagen scheme." },
+            { val: "D", text: "It was made possible by a change in people's attitudes." },
+            { val: "E", text: "It attracted interest from a range of bike designers." }
+        ];
+        opts19.forEach(opt => {
+            const checked = user.q19.includes(opt.val);
+            mcHtml += `<div class="two-choice-item"><input type="checkbox" value="${opt.val}" data-group="q19" id="mc19_${opt.val}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <label for="mc19_${opt.val}">${opt.val}. ${opt.text}</label></div>`;
+        });
+        mcHtml += `</div><div id="exp-19-20" class="explanation-box"></div></div>`;
+
+        // Questions 21-22 (Amsterdam today) - enforce exactly 2 selections
+        let mcHtml2 = `<div class="quiz-card"><div class="section-title">🚲 Questions 21 & 22</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; font-size:0.7rem;">Choose TWO letters, A-E. Write the correct letters in boxes 21 and 22.<br>Which TWO of the following statements are made in the text about Amsterdam today?</div>
+        <div class="two-choice-group" id="group21">`;
+        const opts21 = [
+            { val: "A", text: "The majority of residents would like to prevent all cars from entering the city." },
+            { val: "B", text: "There is little likelihood of the city having another bike-sharing scheme." },
+            { val: "C", text: "More trips in the city are made by bike than by any other form of transport." },
+            { val: "D", text: "A bike-sharing scheme would benefit residents who use public transport." },
+            { val: "E", text: "The city has a reputation as a place that welcomes cyclists." }
+        ];
+        opts21.forEach(opt => {
+            const checked = user.q21.includes(opt.val);
+            mcHtml2 += `<div class="two-choice-item"><input type="checkbox" value="${opt.val}" data-group="q21" id="mc21_${opt.val}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <label for="mc21_${opt.val}">${opt.val}. ${opt.text}</label></div>`;
+        });
+        mcHtml2 += `</div><div id="exp-21-22" class="explanation-box"></div></div>`;
+
+        // Summary 23-26
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 23–26 (Summary)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">Complete the summary below. Choose ONE WORD ONLY from the passage for each answer. Write your answers in boxes 23-26.</div>
+        <div style="font-size:0.73rem; line-height:1.6;">The first bike-sharing scheme was the idea of the Dutch group Provo. The people who belonged to this group were <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span>. They were concerned about damage to the environment and about <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span>, and believed that the bike-sharing scheme would draw attention to these issues. As well as painting some bikes white, they handed out <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> that condemned the use of cars. However, the scheme was not a great success: almost as quickly as Provo left the bikes around the city, the <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> took them away.</div>
+        <div id="exp-summary" class="explanation-box"></div></div>`;
+
+        container.innerHTML = matchHtml + mcHtml + mcHtml2 + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // paragraph radios
+            for (let i=14; i<=18; i++) document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.addEventListener('change', (e) => { if(e.target.checked) user[`q${i}`] = e.target.value; }));
+            
+            // Enforce exactly 2 selections for question 19-20
+            const checkboxes19 = document.querySelectorAll('input[data-group="q19"]');
+            const checkboxes21 = document.querySelectorAll('input[data-group="q21"]');
+            
+            function attachLimit(groupCheckboxes, userArray, maxSel = 2) {
+                groupCheckboxes.forEach(cb => {
+                    cb.addEventListener('change', function(e) {
+                        const checkedBoxes = Array.from(groupCheckboxes).filter(c => c.checked);
+                        if (checkedBoxes.length > maxSel) {
+                            this.checked = false;
+                            alert(`You can only select ${maxSel} options for this question.`);
+                            return;
+                        }
+                        // update user array
+                        const selected = Array.from(groupCheckboxes).filter(c => c.checked).map(c => c.value);
+                        if (userArray === user.q19) {
+                            user.q19 = selected;
+                        } else if (userArray === user.q21) {
+                            user.q21 = selected;
+                        }
+                    });
+                });
+            }
+            
+            attachLimit(checkboxes19, user.q19, 2);
+            attachLimit(checkboxes21, user.q21, 2);
+            
+            // initial sync from user array (in case of reset)
+            const updateFromUser = () => {
+                checkboxes19.forEach(cb => { if (user.q19.includes(cb.value)) cb.checked = true; else cb.checked = false; });
+                checkboxes21.forEach(cb => { if (user.q21.includes(cb.value)) cb.checked = true; else cb.checked = false; });
+            };
+            updateFromUser();
+            
+            for (let i=23; i<=26; i++) document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else evaluateQuiz();
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let total = 0;
+        // Q14-18 (each 1 point)
+        for (let i=14; i<=18; i++) {
+            const userAns = user[`q${i}`], correct = correctMap[`q${i}`];
+            const ok = (userAns === correct);
+            if (ok) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                let explain = "";
+                if (i===14) explain = "Paragraph E: vandalism and theft (bikes missing after every weekend) → misuse of scheme.";
+                if (i===15) explain = "Paragraph C: council rejected plan because they saw a glorious future for the car.";
+                if (i===16) explain = "Paragraph F: 'financially I didn't really benefit from it, because I never filed for a patent'.";
+                if (i===17) explain = "Paragraph C: white bicycle would cost only 10% of public transport contribution → potential savings.";
+                if (i===18) explain = "Paragraph A: scheme was an answer to threats of air pollution and consumerism.";
+                expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userAns || '(not selected)'} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${explain}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Q19-20: score 1 point per correct selection (max 2)
+        const user19 = user.q19 || [];
+        const correctList19 = correctMap.correct19_20_list;
+        let score19 = 0;
+        const correctSelections19 = user19.filter(choice => correctList19.includes(choice));
+        score19 = correctSelections19.length;
+        total += score19;
+        
+        const exp1920 = document.getElementById('exp-19-20');
+        if (exp1920) {
+            let resultText = score19 === 2 ? "✅ Perfect (2/2)" : (score19 === 1 ? "⚠️ Partial (1/2 correct)" : "❌ Incorrect (0/2)");
+            exp1920.innerHTML = `<strong>${resultText}</strong><br>Your choices: ${user19.join(', ') || 'none'} | Correct answers: D and B.<br>Score for this part: ${score19}/2<br><br><strong>📖 Explanation:</strong> D: Paragraph D 'Times had changed... People had become more environmentally conscious' → change in attitudes. B: Paragraph E 'Postbank decided to abolish the chip card... business partner had lost interest' → partner withdrew support.`;
+            exp1920.classList.add('show');
+        }
+        
+        // Q21-22: score 1 point per correct selection (max 2)
+        const user21 = user.q21 || [];
+        const correctList21 = correctMap.correct21_22_list;
+        let score21 = 0;
+        const correctSelections21 = user21.filter(choice => correctList21.includes(choice));
+        score21 = correctSelections21.length;
+        total += score21;
+        
+        const exp2122 = document.getElementById('exp-21-22');
+        if (exp2122) {
+            let resultText = score21 === 2 ? "✅ Perfect (2/2)" : (score21 === 1 ? "⚠️ Partial (1/2 correct)" : "❌ Incorrect (0/2)");
+            exp2122.innerHTML = `<strong>${resultText}</strong><br>Your choices: ${user21.join(', ') || 'none'} | Correct answers: D and E.<br>Score for this part: ${score21}/2<br><br><strong>📖 Explanation:</strong> D: Paragraph G 'People who travel on the underground don't carry their bikes around. But often they need additional transport' → bike-sharing benefits public transport users. E: Paragraph G 'regarded as one of the two most cycle-friendly capitals in the world' → reputation welcoming cyclists.`;
+            exp2122.classList.add('show');
+        }
+        
+        // Summary 23-26 (each 1 point)
+        let sumCorrect = 0;
+        let sumDetails = "";
+        for (let i=23; i<=26; i++) {
+            const ans = user[`q${i}`] || "", correct = correctMap[`q${i}`];
+            const ok = (ans === correct);
+            if (ok) sumCorrect++;
+            sumDetails += `<p><strong>${i}.</strong> Your: "${ans || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            if(i===23) sumDetails += `<div class="word-detail">📖 'activists' – Paragraph A: 'a group of Dutch activists'</div>`;
+            if(i===24) sumDetails += `<div class="word-detail">📖 'consumerism' – Paragraph A: 'threats of air pollution and consumerism'</div>`;
+            if(i===25) sumDetails += `<div class="word-detail">📖 'leaflets' – Paragraph A: 'distributed leaflets describing the dangers of cars'</div>`;
+            if(i===26) sumDetails += `<div class="word-detail">📖 'police' – Paragraph B: 'The police were opposed... they removed them'</div>`;
+        }
+        total += sumCorrect;
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) { sumExp.innerHTML = `<strong>📋 Summary results (23-26)</strong>${sumDetails}<br><strong>Score: ${sumCorrect}/4</strong>`; sumExp.classList.add('show'); }
+        
+        document.getElementById('scoreDisplay').innerText = `${total} / 13`;
+        document.querySelectorAll('input, select, button').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"", q19:[],q20:[], q21:[],q22:[], q23:"",q24:"",q25:"",q26:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
